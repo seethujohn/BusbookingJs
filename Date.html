@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    
+</head>
+<body>
+   
+   <p align="center">
+        From Date<input type="date" id="fdate"><br>
+        
+    </p>
+    <p align="center">
+        To Date<input type="date" id="tdate"><br>
+    </p>
+    <p align="center">
+        <input type="button" value="Calculate Days" id="btnCal">
+    </p>
+
+        
+    <script>
+       /* var dt=new Date();
+        console.log(dt);
+        console.log(dt.toDateString());
+        console.log(dt.toTimeString());*/
+        var fdate=document.querySelector("#fdate");
+        var tdate=document.querySelector("#tdate");
+        var btn1=document.querySelector("#btnCal");
+        fdate.onchange=function(){
+           //alert(fdate.value);
+           tdate.min=fdate.value;
+            if(fdate.value){
+                let newdate1=new Date(fdate.value);
+                newdate1.setDate(newdate1.getDate()+1);
+                let mindate=newdate1.toISOString().split("T")[0];
+                tdate.min=mindate;
+           }
+           
+        }
+
+  </script>
+</body>
+</html>
